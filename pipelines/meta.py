@@ -242,7 +242,7 @@ def run_meta_pipeline(db: Database | None = None, lookback_days: int | None = No
     )
 
     pipeline = dlt.pipeline(
-        pipeline_name="open_motion_meta",
+        pipeline_name="open_creative_analytics_meta",
         destination=dlt.destinations.duckdb(str(target_db.db_path)),
         dataset_name="raw",
     )

@@ -1,5 +1,5 @@
 services:
-  open-motion:
+  open-creative-analytics:
     build: .
     ports:
       - "${PORT:-8101}:8101"

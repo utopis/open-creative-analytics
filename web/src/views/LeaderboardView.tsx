@@ -361,7 +361,7 @@ export const LeaderboardView: React.FC<Props> = ({
                   </div>
                 </div>
 
-                {/* 4-Metric Motion Footer */}
+                {/* 4-Metric Creative Footer */}
                 <div
                   onClick={() => onSelectCreative(c.creative_key)}
                   className="cursor-pointer grid grid-cols-4 border-t border-zinc-200 dark:border-zinc-800 divide-x divide-zinc-200 dark:divide-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 text-center py-2.5"

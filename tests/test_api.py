@@ -222,9 +222,9 @@ def test_invalid_mutations_and_short_secret_roundtrip(client: TestClient):
     assert get_settings().alert_min_spend == 750.0
 
 
-def test_open_motion_branding_and_csv_headers(client: TestClient):
-    assert client.app.title == "Open Motion — Creative Analytics API"
+def test_open_creative_analytics_branding_and_csv_headers(client: TestClient):
+    assert client.app.title == "Open Creative Analytics API"
     resp = client.get("/api/creatives/export.csv")
     assert resp.status_code == 200
-    assert 'filename="open-motion-creatives.csv"' in resp.headers.get("content-disposition", "")
+    assert 'filename="open-creative-analytics-creatives.csv"' in resp.headers.get("content-disposition", "")
 

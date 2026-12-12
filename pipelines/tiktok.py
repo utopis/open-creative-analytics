@@ -185,7 +185,7 @@ def run_tiktok_pipeline(db: Database | None = None, lookback_days: int | None = 
     )
 
     pipeline = dlt.pipeline(
-        pipeline_name="open_motion_tiktok",
+        pipeline_name="open_creative_analytics_tiktok",
         destination=dlt.destinations.duckdb(str(target_db.db_path)),
         dataset_name="raw",
     )

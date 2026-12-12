@@ -1,8 +1,8 @@
-# Open Motion — Free Self-Hosted Motion Alternative
+# Open Creative Analytics — Free Self-Hosted Motion Alternative
 
 Stop paying **$250+/mo** just to track creative-level ROAS, hook/hold rates, video retention curves, winning angles, and ad fatigue across Meta and TikTok.
 
-**Open Motion** is a free, open-source, obsidian dark-mode creative analytics dashboard built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host via Docker) for **$0/mo** — no per-seat pricing, no ad-spend tier markups, and full ownership of your ad data in DuckDB.
+**Open Creative Analytics** is a free, open-source, obsidian dark-mode creative analytics dashboard built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host via Docker) for **$0/mo** — no per-seat pricing, no ad-spend tier markups, and full ownership of your ad data in DuckDB.
 
 ---
 
@@ -23,7 +23,7 @@ Stop paying **$250+/mo** just to track creative-level ROAS, hook/hold rates, vid
 
 Paste this single sentence into Claude Code, Antigravity, or Cursor:
 
-> *"Clone `https://github.com/utopis/open-motion`, run `./start.sh` so dependencies and the frontend are built and the server starts on port 8101, verify `/api/health` returns `status: ok`, and give me the `http://localhost:8101` URL so I can explore the dashboard and connect my Meta/TikTok tokens."*
+> *"Clone `https://github.com/utopis/open-creative-analytics`, run `./start.sh` so dependencies and the frontend are built and the server starts on port 8101, verify `/api/health` returns `status: ok`, and give me the `http://localhost:8101` URL so I can explore the dashboard and connect my Meta/TikTok tokens."*
 
 ---
 
@@ -32,8 +32,8 @@ Paste this single sentence into Claude Code, Antigravity, or Cursor:
 Requires Python 3.13 + [`uv`](https://docs.astral.sh/uv/) and Node.js 20+.
 
 ```bash
-git clone https://github.com/utopis/open-motion.git
-cd open-motion
+git clone https://github.com/utopis/open-creative-analytics.git
+cd open-creative-analytics
 chmod +x start.sh && ./start.sh
 ```
 
@@ -52,8 +52,8 @@ PORT=8102 ./start.sh
 ## Option 3 · Docker Compose
 
 ```bash
-git clone https://github.com/utopis/open-motion.git
-cd open-motion
+git clone https://github.com/utopis/open-creative-analytics.git
+cd open-creative-analytics
 cp -n .env.example .env
 docker compose up -d --build
 ```
@@ -91,7 +91,7 @@ After saving your credentials, click **Sync Live Data** in Settings (or schedule
 
 - **Pipeline:** `pipelines/meta.py` and `pipelines/tiktok.py` load ad metadata and daily ad-level insights via `dlt` into DuckDB `raw.*` tables, `app/parser.py` tags creatives from `AD_NAME_REGEX` (preserving manual UI overrides), and `app/models_runner.py` executes `./models/01..07_*.sql` to materialize `analytics.*` tables served by FastAPI (`app/main.py`) and the React SPA (`web/`).
 - **Meta System User tokens required:** Personal Meta tokens expire; use a Business Manager System User token with `ads_read` and sync daily to stay inside rate limits.
-- **Cross-platform video definitions differ:** Meta reports 3-second views and ThruPlays (15s), whereas TikTok reports 2-second (`video_watched_2s`) and 6-second (`video_watched_6s`) views. Open Motion normalizes these into Hook Rate and Hold Rate for unified reporting.
+- **Cross-platform video definitions differ:** Meta reports 3-second views and ThruPlays (15s), whereas TikTok reports 2-second (`video_watched_2s`) and 6-second (`video_watched_6s`) views. Open Creative Analytics normalizes these into Hook Rate and Hold Rate for unified reporting.
 - **Single-node DuckDB by default:** Great for solo founders and small media-buying teams; migrate `DATABASE_URL` to Postgres if many users edit tags concurrently.
 
 ---

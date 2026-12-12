@@ -1,7 +1,7 @@
 [project]
-name = "open-motion"
+name = "open-creative-analytics"
 version = "1.0.0"
-description = "Open Motion — Open-source Creative Analytics Dashboard replacing Motion for DTC brands and media buyers."
+description = "Open Creative Analytics — Open-source Creative Analytics Dashboard for Meta and TikTok ads."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }

@@ -29,7 +29,7 @@ function shiftDate(isoDate: string, deltaDays: number): string {
 
 export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem("om-theme") || localStorage.getItem("fm-theme");
+    const saved = localStorage.getItem("oca-theme");
     return saved ? saved === "dark" : true;
   });
   const [activeTab, setActiveTab] = useState<TabId>("leaderboard");
@@ -52,10 +52,10 @@ export const App: React.FC = () => {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
-      localStorage.setItem("om-theme", "dark");
+      localStorage.setItem("oca-theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("om-theme", "light");
+      localStorage.setItem("oca-theme", "light");
     }
   }, [darkMode]);
 
@@ -79,7 +79,7 @@ export const App: React.FC = () => {
         });
       })
       .catch((err) => {
-        setMetaError(err instanceof Error ? err.message : "Failed to connect to Open Motion API");
+        setMetaError(err instanceof Error ? err.message : "Failed to connect to Open Creative Analytics API");
       });
   }, []);
 
@@ -144,11 +144,11 @@ export const App: React.FC = () => {
             )}
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-1 ring-white/10">
-              OM
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-[10px] shadow-sm ring-1 ring-white/10">
+              OCA
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-semibold tracking-tight leading-none">Open Motion</div>
+              <div className="text-sm font-semibold tracking-tight leading-none">Open Creative Analytics</div>
               <div className="text-[11px] text-zinc-500 mt-1 truncate max-w-[155px]">
                 {health?.brand_name || "Creative Analytics"}
               </div>
@@ -240,10 +240,10 @@ export const App: React.FC = () => {
             <div className="flex items-center gap-2.5 min-w-0">
               {/* Mobile Brand + Nav Switcher */}
               <div className="md:hidden flex items-center gap-2 shrink-0">
-                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-[10px]">
-                  OM
+                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-[9px]">
+                  OCA
                 </span>
-                <span className="text-xs font-semibold tracking-tight">Open Motion</span>
+                <span className="text-xs font-semibold tracking-tight">Open Creative Analytics</span>
               </div>
               <select
                 aria-label="Navigate view"
@@ -432,7 +432,7 @@ export const App: React.FC = () => {
         {/* Global Footer CTA */}
         <footer className="border-t border-zinc-200 dark:border-zinc-800/80 px-4 lg:px-6 py-3 text-[11px] text-zinc-500 flex flex-wrap items-center justify-between gap-2">
           <span>
-            <strong className="text-zinc-700 dark:text-zinc-300">Open Motion</strong> · Free Self-Hosted Creative Analytics
+            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Creative Analytics
           </span>
           <a
             href="https://ai-commerce-community.up.railway.app"

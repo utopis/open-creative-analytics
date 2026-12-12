@@ -1,4 +1,4 @@
-"""FastAPI application for Open Motion — Creative Analytics."""
+"""FastAPI application for Open Creative Analytics."""
 
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="Open Motion — Creative Analytics API",
+        title="Open Creative Analytics API",
         version="1.0.0",
         lifespan=lifespan,
     )
@@ -318,7 +318,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=csv_body,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="open-motion-creatives.csv"'},
+            headers={"Content-Disposition": 'attachment; filename="open-creative-analytics-creatives.csv"'},
         )
 
     @app.get("/api/creatives/{creative_key:path}/tags")
@@ -429,7 +429,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=csv_body,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": f'attachment; filename="open-motion-breakdown-{dim}.csv"'},
+            headers={"Content-Disposition": f'attachment; filename="open-creative-analytics-breakdown-{dim}.csv"'},
         )
 
     # ---- Fatigue Alerts & Curve ----
@@ -498,7 +498,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=csv_body,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="open-motion-fatigue-alerts.csv"'},
+            headers={"Content-Disposition": 'attachment; filename="open-creative-analytics-fatigue-alerts.csv"'},
         )
 
     # ---- Platform Split (Meta vs TikTok) ----
@@ -541,7 +541,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=csv_body,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="open-motion-platform-split.csv"'},
+            headers={"Content-Disposition": 'attachment; filename="open-creative-analytics-platform-split.csv"'},
         )
 
     # ---- Compare up to 4 Creatives ----
@@ -573,7 +573,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=csv_body,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="open-motion-compare.csv"'},
+            headers={"Content-Disposition": 'attachment; filename="open-creative-analytics-compare.csv"'},
         )
 
     # ---- Taxonomy Options & Naming Convention Auto-Tagger ----
@@ -739,7 +739,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return Response(
             content=(
                 "<html><body style='font-family:Inter,sans-serif;padding:2rem;background:#0b0b0f;color:#fafafa'>"
-                "<h1>Open Motion — Creative Analytics API</h1>"
+                "<h1>Open Creative Analytics API</h1>"
                 "<p>Frontend build not found at <code>./web/dist</code>. Run <code>cd web && npm install && npm run build</code>.</p>"
                 "<p>API Health: <a style='color:#38bdf8' href='/api/health'>/api/health</a></p>"
                 "</body></html>"

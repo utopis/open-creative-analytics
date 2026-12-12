@@ -1,1 +1,1 @@
-"""Open Motion — Creative Analytics backend package."""
+"""Open Creative Analytics — backend package."""

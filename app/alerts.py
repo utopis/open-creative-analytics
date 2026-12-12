@@ -59,7 +59,7 @@ def send_slack_digest(db: Database) -> dict[str, Any]:
         return {"sent": False, "reason": "SLACK_WEBHOOK_URL not configured"}
 
     alerts = find_winner_and_fatigue_alerts(db)
-    lines = ["*Open Motion — Creative Intelligence Digest*"]
+    lines = ["*Open Creative Analytics — Creative Intelligence Digest*"]
     if alerts["winners"]:
         lines.append("\n*Winners to Scale (CPA >30% better than median):*")
         for w in alerts["winners"][:5]:

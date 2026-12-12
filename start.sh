@@ -68,7 +68,7 @@ if [ ! -d "web/dist" ] || [ ! -f "web/dist/index.html" ]; then
 fi
 
 echo ""
-echo "==> Starting Open Motion — Creative Analytics"
+echo "==> Starting Open Creative Analytics"
 echo "==> Open http://localhost:${PORT}"
 echo ""
 

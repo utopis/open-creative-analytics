@@ -433,7 +433,7 @@ export const App: React.FC = () => {
         {/* Global Footer CTA */}
         <footer className="border-t border-zinc-200 dark:border-zinc-800/80 px-4 lg:px-6 py-3 text-[11px] text-zinc-500 flex flex-wrap items-center justify-between gap-2">
           <span>
-            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Motion Alternative
+            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Creative Analytics
           </span>
           <a
             href="https://ai-commerce-community.up.railway.app"

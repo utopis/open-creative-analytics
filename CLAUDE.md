@@ -1,6 +1,6 @@
 # Open Creative Analytics — Agent Instructions
 
-This repository is **Open Creative Analytics** (a free, self-hosted Motion alternative on port `8101`).
+This repository is **Open Creative Analytics** (a free self-hosted creative analytics on port `8101`).
 
 ## Quick Start for Coding Agents (Claude Code / Cursor / Antigravity)
 1. **Read [`SKILL.md`](SKILL.md)** first for the complete REST API, `.env` keys, and operator workflows.

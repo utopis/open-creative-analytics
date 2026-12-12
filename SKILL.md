@@ -1,6 +1,6 @@
 ---
 name: open-creative-analytics
-description: Operate Open Creative Analytics (free self-hosted Motion alternative) — boot the local dashboard, connect Meta & TikTok ad accounts, query creative ROAS/hook/hold/fatigue KPIs, auto-tag ad names, export CSV reports, and manage demo vs. live mode via the local REST API.
+description: Operate Open Creative Analytics (free self-hosted creative analytics) — boot the local dashboard, connect Meta & TikTok ad accounts, query creative ROAS/hook/hold/fatigue KPIs, auto-tag ad names, export CSV reports, and manage demo vs. live mode via the local REST API.
 ---
 
 # Open Creative Analytics — Operator Skill

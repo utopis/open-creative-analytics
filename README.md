@@ -1,4 +1,4 @@
-# Open Creative Analytics — Free Self-Hosted Motion Alternative
+# Open Creative Analytics — Free Self-Hosted Creative Analytics
 
 Stop paying **$250+/mo** just to track creative-level ROAS, hook/hold rates, video retention curves, winning angles, and ad fatigue across Meta and TikTok.
 

@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+web/node_modules/
+web/dist/
+node_modules/
+
+# Data & Secrets
+data/*.duckdb*
+.env
+.dlt/
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db

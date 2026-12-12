@@ -1,7 +1,7 @@
 [project]
 name = "open-creative-analytics"
 version = "1.0.0"
-description = "Open Creative Analytics — Open-source Creative Analytics Dashboard for Meta and TikTok ads."
+description = "Open Creative Analytics — Free self-hosted Motion alternative for DTC brands and media buyers."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }

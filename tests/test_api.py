@@ -222,7 +222,7 @@ def test_invalid_mutations_and_short_secret_roundtrip(client: TestClient):
     assert get_settings().alert_min_spend == 750.0
 
 
-def test_open_creative_analytics_branding_and_csv_headers(client: TestClient):
+def test_branding_and_csv_headers(client: TestClient):
     assert client.app.title == "Open Creative Analytics API"
     resp = client.get("/api/creatives/export.csv")
     assert resp.status_code == 200

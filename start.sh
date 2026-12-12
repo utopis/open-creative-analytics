@@ -52,6 +52,11 @@ fi
 
 # 3. Install/sync Python dependencies if needed
 if [ ! -d ".venv" ] || [ ! -x ".venv/bin/uvicorn" ]; then
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "ERROR: 'uv' is required to install Python dependencies." >&2
+    echo "Install it via: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
+    exit 1
+  fi
   echo "==> Installing Python dependencies with uv..."
   if [ -f "uv.lock" ]; then
     uv sync --frozen || uv sync

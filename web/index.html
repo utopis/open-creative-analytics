@@ -13,7 +13,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("oca-theme");
+          var saved = localStorage.getItem("om-theme") || localStorage.getItem("fm-theme");
           if (saved === "light") {
             document.documentElement.classList.remove("dark");
           } else {
@@ -23,7 +23,7 @@
       })();
     </script>
   </head>
-  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#0b0b0f] dark:text-zinc-100 antialiased selection:bg-indigo-500/30">
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#06070c] dark:text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

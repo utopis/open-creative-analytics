@@ -478,7 +478,7 @@ wheels = [
 ]
 
 [[package]]
-name = "open-motion"
+name = "open-creative-analytics"
 version = "1.0.0"
 source = { editable = "." }
 dependencies = [

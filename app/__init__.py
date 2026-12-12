@@ -1,1 +1,1 @@
-"""Open Creative Analytics — backend package."""
+"""Open Creative Analytics — Creative Analytics backend package."""

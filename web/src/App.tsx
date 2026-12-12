@@ -29,7 +29,7 @@ function shiftDate(isoDate: string, deltaDays: number): string {
 
 export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem("oca-theme");
+    const saved = localStorage.getItem("om-theme") || localStorage.getItem("fm-theme");
     return saved ? saved === "dark" : true;
   });
   const [activeTab, setActiveTab] = useState<TabId>("leaderboard");
@@ -52,10 +52,10 @@ export const App: React.FC = () => {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
-      localStorage.setItem("oca-theme", "dark");
+      localStorage.setItem("om-theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("oca-theme", "light");
+      localStorage.setItem("om-theme", "light");
     }
   }, [darkMode]);
 
@@ -128,31 +128,32 @@ export const App: React.FC = () => {
   const isDemo = (health?.mode ?? "demo") === "demo";
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 dark:bg-[#0b0b0f] text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen flex bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-100">
       {/* Left Sidebar */}
-      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#0b0b0f] px-3.5 py-4">
-        <div className="px-2 pb-4 mb-3 border-b border-zinc-200 dark:border-zinc-800/80">
-          <div className="flex items-center justify-between mb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.85)]" />
-              AI Commerce
-            </span>
-            {isDemo && (
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                DEMO DATA
-              </span>
-            )}
-          </div>
+      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0a0b12]/80 dark:backdrop-blur-xl px-3.5 py-4">
+        <div className="px-2 pb-4 mb-3 border-b border-zinc-200 dark:border-white/[0.07]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-[10px] shadow-sm ring-1 ring-white/10">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-violet-500/25 ring-1 ring-white/15">
               OCA
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-semibold tracking-tight leading-none">Open Creative Analytics</div>
-              <div className="text-[11px] text-zinc-500 mt-1 truncate max-w-[155px]">
-                {health?.brand_name || "Creative Analytics"}
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-900 dark:text-white leading-none">
+                AI COMMERCE
+              </div>
+              <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1 truncate max-w-[155px]">
+                Open Creative Analytics
               </div>
             </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25">
+              $0/MO OPEN SOURCE
+            </span>
+            {isDemo && (
+              <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
+                DEMO DATA
+              </span>
+            )}
           </div>
         </div>
 
@@ -163,10 +164,10 @@ export const App: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                   active
-                    ? "bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-                    : "border border-transparent text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900/90 hover:text-zinc-900 dark:hover:text-zinc-100"
+                    ? "bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm"
+                    : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] hover:text-zinc-900 dark:hover:text-zinc-100"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -174,7 +175,7 @@ export const App: React.FC = () => {
                   {item.label}
                 </span>
                 {item.badge && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-indigo-600 text-white">
+                  <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-violet-600 text-white">
                     {item.badge}
                   </span>
                 )}
@@ -183,7 +184,7 @@ export const App: React.FC = () => {
           })}
         </nav>
 
-        <div className="pt-3.5 border-t border-zinc-200 dark:border-zinc-800/80 space-y-2.5 px-1.5">
+        <div className="pt-3.5 border-t border-zinc-200 dark:border-white/[0.07] space-y-2.5 px-1.5">
           <div className="flex items-center justify-between text-[11px] text-zinc-500">
             <span>Data Mode</span>
             <span
@@ -235,15 +236,15 @@ export const App: React.FC = () => {
         )}
 
         {/* Sticky Global Filter Header */}
-        <header className="sticky top-0 z-30 border-b border-zinc-200 dark:border-zinc-800/90 bg-white/90 dark:bg-[#0b0b0f]/90 backdrop-blur-md px-4 lg:px-6 py-3">
+        <header className="sticky top-0 z-30 border-b border-zinc-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#06070c]/80 backdrop-blur-xl px-4 lg:px-6 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               {/* Mobile Brand + Nav Switcher */}
               <div className="md:hidden flex items-center gap-2 shrink-0">
-                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-[9px]">
+                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold text-[10px] shadow-md shadow-violet-500/25 ring-1 ring-white/15">
                   OCA
                 </span>
-                <span className="text-xs font-semibold tracking-tight">Open Creative Analytics</span>
+                <span className="text-xs font-bold uppercase tracking-wider">AI COMMERCE</span>
               </div>
               <select
                 aria-label="Navigate view"
@@ -432,7 +433,7 @@ export const App: React.FC = () => {
         {/* Global Footer CTA */}
         <footer className="border-t border-zinc-200 dark:border-zinc-800/80 px-4 lg:px-6 py-3 text-[11px] text-zinc-500 flex flex-wrap items-center justify-between gap-2">
           <span>
-            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Creative Analytics
+            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Motion Alternative
           </span>
           <a
             href="https://ai-commerce-community.up.railway.app"

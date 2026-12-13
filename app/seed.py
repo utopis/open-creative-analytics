@@ -1,4 +1,4 @@
-"""Deterministic 90-day demo dataset generator for Aurelia Studio (DTC Jewelry & Beauty).
+"""Deterministic 90-day demo dataset generator for Aurelle Jewelry (DTC Jewelry & Beauty).
 
 Run directly with: python -m app.seed
 """
@@ -9,6 +9,7 @@ import json
 import math
 import random
 from dataclasses import dataclass
+from pathlib import Path
 from datetime import UTC, date, datetime, timedelta
 
 from app.config import DEFAULT_AD_NAME_REGEX
@@ -16,8 +17,15 @@ from app.db import Database, get_db
 from app.models_runner import run_sql_models
 from app.parser import auto_tag_creatives
 
-DEMO_BRAND_NAME = "Aurelia Studio"
+DEMO_BRAND_NAME = "Aurelle Jewelry"
 DEMO_SEED = 42
+
+# Real ad creative thumbnails from the shared demo pack (served from web/public/creatives).
+_THUMB_IDS: list[str] = json.loads((Path(__file__).resolve().parent / "data_creative_ids.json").read_text())
+
+
+def _thumb_for(index: int) -> str:
+    return "/creatives/" + _THUMB_IDS[(index * 5) % len(_THUMB_IDS)] + ".webp"
 
 
 @dataclass(frozen=True)
@@ -141,7 +149,7 @@ CREATIVE_SPECS: list[CreativeSpec] = [
         base_aov=112.0,
         decay_rate=0.0012,
         scale_slope=0.004,
-        hook_overlay="$1,450 Boutique vs $74 Aurelia 18k PVD",
+        hook_overlay="$1,450 Boutique vs $74 Aurelle 18k PVD",
         accent_from="#10b981",
         accent_to="#065f46",
         aspect="4:5",
@@ -319,7 +327,7 @@ CREATIVE_SPECS: list[CreativeSpec] = [
         base_aov=102.0,
         decay_rate=0.0044,
         scale_slope=0.001,
-        hook_overlay="Reading the 1-star reviews before trying Aurelia Serum",
+        hook_overlay="Reading the 1-star reviews before trying Aurelle Serum",
         accent_from="#ec4899",
         accent_to="#701a75",
     ),
@@ -497,7 +505,7 @@ CREATIVE_SPECS: list[CreativeSpec] = [
         base_aov=101.0,
         decay_rate=0.0020,
         scale_slope=0.001,
-        hook_overlay="Ingredient Breakdown: Aurelia vs $185 Dept Store",
+        hook_overlay="Ingredient Breakdown: Aurelle vs $185 Dept Store",
         accent_from="#d946ef",
         accent_to="#701a75",
         aspect="4:5",
@@ -915,7 +923,7 @@ def seed_demo_data(
     tiktok_ads_rows: list[tuple] = []
     tiktok_insights_rows: list[tuple] = []
 
-    for spec in CREATIVE_SPECS:
+    for spec_idx, spec in enumerate(CREATIVE_SPECS):
         ad_start = window_start + timedelta(days=spec.start_offset)
         preview_style = json.dumps(
             {
@@ -940,7 +948,7 @@ def seed_demo_data(
                     spec.campaign_name,
                     f"cr_{spec.ad_id}",
                     spec.status,
-                    "",
+                    _thumb_for(spec_idx),
                     preview_style,
                     spec.duration_sec,
                     spec.media_type,
@@ -959,7 +967,7 @@ def seed_demo_data(
                     spec.campaign_name,
                     f"cr_{spec.ad_id}",
                     spec.status,
-                    "",
+                    _thumb_for(spec_idx),
                     preview_style,
                     spec.duration_sec,
                     spec.media_type,

@@ -71,7 +71,7 @@ Base URL: `http://localhost:8101` (replace port if `PORT` was overridden).
 - `GET /api/settings` — Current settings and integration status (secrets masked).
 - `POST /api/settings` — Save `.env` updates (secrets containing `•` are ignored so masked values never clobber real tokens).
 - `POST /api/sync?lookback_days=28` — Trigger live `dlt` sync from configured Meta/TikTok accounts and rebuild SQL marts.
-- `POST /api/demo/reset` — Wipe and re-seed the deterministic 90-day **Aurelia Studio** demo dataset (switches back to `demo` mode).
+- `POST /api/demo/reset` — Wipe and re-seed the deterministic 90-day **Aurelle Jewelry** demo dataset (switches back to `demo` mode).
 
 ---
 

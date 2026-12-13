@@ -172,7 +172,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
         return {
             "status": "ok",
             "mode": _current_mode(db),
-            "brand_name": db.get_meta("brand_name", "Aurelia Studio"),
+            "brand_name": db.get_meta("brand_name", "Aurelle Jewelry"),
             "last_synced_at": db.get_meta("last_synced_at"),
             "creatives_count": int(creatives_row["cnt"]) if creatives_row else 0,
             "date_bounds": bounds,

@@ -109,7 +109,7 @@ export const SettingsView: React.FC<Props> = ({ onSettingsChanged }) => {
     setMessage(null);
     try {
       await api.resetDemo();
-      setMessage({ type: "ok", text: "Demo dataset reset to clean 90-day Aurelia Studio seed." });
+      setMessage({ type: "ok", text: "Demo dataset reset to clean 90-day Aurelle Jewelry seed." });
       onSettingsChanged();
       loadSettings();
     } catch (err) {

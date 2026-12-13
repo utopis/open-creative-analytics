@@ -112,339 +112,329 @@ export const App: React.FC = () => {
   const triggerRefresh = () => setRefreshTick((t) => t + 1);
 
   const navItems: { id: TabId; label: string; icon: React.ReactNode; badge?: string }[] = [
-    { id: "leaderboard", label: "Leaderboard", icon: <IconGrid className="w-4 h-4" /> },
-    { id: "reports", label: "Angles & Reports", icon: <IconBarChart className="w-4 h-4" /> },
-    { id: "fatigue", label: "Trends & Fatigue", icon: <IconFlame className="w-4 h-4" /> },
-    { id: "platforms", label: "Meta vs TikTok", icon: <IconSplit className="w-4 h-4" /> },
+    { id: "leaderboard", label: "Leaderboard", icon: <IconGrid className="w-3.5 h-3.5" /> },
+    { id: "reports", label: "Angles & Reports", icon: <IconBarChart className="w-3.5 h-3.5" /> },
+    { id: "fatigue", label: "Trends & Fatigue", icon: <IconFlame className="w-3.5 h-3.5" /> },
+    { id: "platforms", label: "Meta vs TikTok", icon: <IconSplit className="w-3.5 h-3.5" /> },
     {
       id: "compare",
       label: "Compare",
-      icon: <IconCompare className="w-4 h-4" />,
+      icon: <IconCompare className="w-3.5 h-3.5" />,
       badge: compareIds.length > 0 ? `${compareIds.length}` : undefined,
     },
-    { id: "settings", label: "Settings & Connect", icon: <IconSettings className="w-4 h-4" /> },
+    { id: "settings", label: "Settings", icon: <IconSettings className="w-3.5 h-3.5" /> },
   ];
 
   const isDemo = (health?.mode ?? "demo") === "demo";
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-100">
-      {/* Left Sidebar */}
-      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0a0b12]/80 dark:backdrop-blur-xl px-3.5 py-4">
-        <div className="px-2 pb-4 mb-3 border-b border-zinc-200 dark:border-white/[0.07]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-violet-500/25 ring-1 ring-white/15">
-              OCA
-            </div>
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-900 dark:text-white leading-none">
-                AI COMMERCE
+    <div className="min-h-screen flex flex-col bg-[#f8f9fb] dark:bg-[#0b0c10] text-zinc-900 dark:text-zinc-100">
+      {/* Sleek Sticky Top Horizontal Navigation Bar — Full-Width Studio Layout */}
+      <header className="sticky top-0 z-30 border-b border-zinc-200 dark:border-[#232632] bg-white/95 dark:bg-[#0b0c10]/95 backdrop-blur-md">
+        <div className="max-w-[1680px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-4">
+          {/* Left: OCA Rose-Cobalt Brand Mark */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab("leaderboard")}
+              className="flex items-center gap-2.5 text-left group"
+            >
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#f43f5e] to-[#3b82f6] flex items-center justify-center text-white font-bold text-xs tracking-tight ring-1 ring-white/15">
+                OCA
               </div>
-              <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1 truncate max-w-[155px]">
-                Open Creative Analytics
+              <div className="leading-tight">
+                <div className="text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-white group-hover:text-[#f43f5e] transition-colors">
+                  Open Creative Analytics
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                  <span>{health?.integrations.meta ? "● Meta" : "○ Meta"}</span>
+                  <span>·</span>
+                  <span>{health?.integrations.tiktok ? "● TikTok" : "○ TikTok"}</span>
+                </div>
               </div>
-            </div>
+            </button>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25">
-              $0/MO OPEN SOURCE
+
+          {/* Center: Horizontal Navigation Tabs */}
+          <nav className="hidden lg:flex items-center gap-1 bg-zinc-100 dark:bg-[#13151c] border border-zinc-200 dark:border-[#232632] rounded-lg p-1">
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all ${
+                    active
+                      ? "bg-[#f43f5e] text-white shadow-sm"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/[0.04]"
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  {item.badge && (
+                    <span
+                      className={`px-1.5 py-0.2 text-[10px] font-mono font-semibold rounded-full ${
+                        active ? "bg-white/20 text-white" : "bg-[#3b82f6] text-white"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right: Mode Badge, Community Link, Theme Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider border ${
+                isDemo
+                  ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
+                  : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${isDemo ? "bg-amber-400" : "bg-emerald-400"}`}
+              />
+              {isDemo ? "Demo" : "Live"}
             </span>
-            {isDemo && (
-              <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
-                DEMO DATA
-              </span>
-            )}
+
+            <a
+              href="https://ai-commerce-community.up.railway.app"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden xl:inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#13151c] hover:border-[#3b82f6]/60 px-2.5 py-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:text-[#3b82f6] transition"
+            >
+              <span>AI Commerce</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#13151c] hover:border-[#f43f5e]/50 text-zinc-600 dark:text-zinc-300 hover:text-[#f43f5e] transition"
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label="Toggle color theme"
+            >
+              {darkMode ? <IconSun className="w-3.5 h-3.5" /> : <IconMoon className="w-3.5 h-3.5" />}
+            </button>
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1">
+        {/* Mobile / Tablet Horizontal Nav Strip */}
+        <div className="lg:hidden border-t border-zinc-200 dark:border-[#232632] px-4 py-1.5 flex items-center gap-1 overflow-x-auto bg-zinc-50/80 dark:bg-[#13151c]/80">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition ${
                   active
-                    ? "bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm"
-                    : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] hover:text-zinc-900 dark:hover:text-zinc-100"
+                    ? "bg-[#f43f5e] text-white"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 }`}
               >
-                <span className="flex items-center gap-2.5">
-                  {item.icon}
-                  {item.label}
-                </span>
+                {item.icon}
+                <span>{item.label}</span>
                 {item.badge && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-violet-600 text-white">
+                  <span className="px-1.5 text-[10px] font-mono rounded-full bg-[#3b82f6] text-white">
                     {item.badge}
                   </span>
                 )}
               </button>
             );
           })}
-        </nav>
-
-        <div className="pt-3.5 border-t border-zinc-200 dark:border-white/[0.07] space-y-2.5 px-1.5">
-          <div className="flex items-center justify-between text-[11px] text-zinc-500">
-            <span>Data Mode</span>
-            <span
-              className={`font-semibold tracking-wide ${
-                isDemo ? "text-amber-500" : "text-emerald-500"
-              }`}
-            >
-              {isDemo ? "DEMO DATA" : "LIVE"}
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-[11px] text-zinc-500">
-            <span>Meta / TikTok</span>
-            <span className="font-mono">
-              {health?.integrations.meta ? "●" : "○"} / {health?.integrations.tiktok ? "●" : "○"}
-            </span>
-          </div>
-          <a
-            href="https://ai-commerce-community.up.railway.app"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-1 flex items-center justify-between rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 hover:border-indigo-500/40 px-2.5 py-2 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition"
-          >
-            <span className="font-medium">AI Commerce Community</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </div>
-      </aside>
+      </header>
 
-      {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* DEMO DATA Banner */}
-        {isDemo && (
-          <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full bg-amber-500 text-zinc-950 font-bold text-[10px] tracking-wider">
-                DEMO DATA
-              </span>
-              <span className="text-amber-900 dark:text-amber-200">
-                Showing 90-day seeded DTC dataset for <strong>{health?.brand_name || "Aurelia Studio"}</strong>. Connect your read-only Meta &amp; TikTok tokens to analyze live spend.
-              </span>
-            </div>
-            <button
-              onClick={() => setActiveTab("settings")}
-              className="px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-semibold transition"
-            >
-              Connect Live Accounts →
-            </button>
-          </div>
-        )}
-
-        {/* Sticky Global Filter Header */}
-        <header className="sticky top-0 z-30 border-b border-zinc-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#06070c]/80 backdrop-blur-xl px-4 lg:px-6 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Compact Studio Filter Ribbon */}
+      {activeTab !== "settings" && (
+        <div className="border-b border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#13151c]">
+          <div className="max-w-[1680px] mx-auto px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            {/* Left: Active View Title + Demo Connect Pill */}
             <div className="flex items-center gap-2.5 min-w-0">
-              {/* Mobile Brand + Nav Switcher */}
-              <div className="md:hidden flex items-center gap-2 shrink-0">
-                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold text-[10px] shadow-md shadow-violet-500/25 ring-1 ring-white/15">
-                  OCA
-                </span>
-                <span className="text-xs font-bold uppercase tracking-wider">AI COMMERCE</span>
-              </div>
-              <select
-                aria-label="Navigate view"
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as TabId)}
-                className="md:hidden rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold max-w-[160px]"
-              >
-                {navItems.map((n) => (
-                  <option key={n.id} value={n.id}>
-                    {n.label}
-                  </option>
-                ))}
-              </select>
-              <h1 className="hidden md:block text-base font-semibold tracking-tight">
+              <h1 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-white">
                 {navItems.find((n) => n.id === activeTab)?.label}
               </h1>
               {isDemo && (
-                <span className="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                  DEMO DATA
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("settings")}
+                  className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f43f5e]/10 text-[#f43f5e] border border-[#f43f5e]/25 hover:bg-[#f43f5e]/20 transition"
+                >
+                  <span>Sample: {health?.brand_name || "Aurelle Jewelry"}</span>
+                  <span className="font-semibold">Connect Live →</span>
+                </button>
               )}
             </div>
 
-            {/* Global Filter Controls */}
+            {/* Right: Date Presets & Taxonomy Filters */}
             <div className="flex flex-wrap items-center gap-2">
-              {activeTab !== "settings" && (
-                <>
-                  {/* Date Range Presets */}
-                  <div className="inline-flex rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-0.5 text-[11px]">
-                    {(["7", "14", "30", "60", "90"] as const).map((d) => (
-                      <button
-                        key={d}
-                        onClick={() => applyPreset(d)}
-                        className={`px-2 py-1 rounded-md font-medium transition ${
-                          datePreset === d
-                            ? "bg-indigo-600 text-white"
-                            : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
-                        }`}
-                      >
-                        {d}D
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Custom Date Pickers */}
-                  <div className="hidden xl:flex items-center gap-1 text-xs">
-                    <input
-                      type="date"
-                      aria-label="Start date"
-                      value={filters.start_date}
-                      onChange={(e) => {
-                        setDatePreset("custom");
-                        setFilters((p) => ({ ...p, start_date: e.target.value }));
-                      }}
-                      className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1 text-[11px] font-mono"
-                    />
-                    <span className="text-zinc-500">→</span>
-                    <input
-                      type="date"
-                      aria-label="End date"
-                      value={filters.end_date}
-                      onChange={(e) => {
-                        setDatePreset("custom");
-                        setFilters((p) => ({ ...p, end_date: e.target.value }));
-                      }}
-                      className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1 text-[11px] font-mono"
-                    />
-                  </div>
-
-                  {/* Platform Filter */}
-                  {activeTab !== "platforms" && (
-                    <select
-                      aria-label="Filter by platform"
-                      value={filters.platform}
-                      onChange={(e) =>
-                        setFilters((p) => ({ ...p, platform: e.target.value as PlatformFilter }))
-                      }
-                      className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs"
-                    >
-                      <option value="all">All Platforms</option>
-                      <option value="meta">Meta</option>
-                      <option value="tiktok">TikTok</option>
-                    </select>
-                  )}
-
-                  {/* Angle Filter */}
-                  <select
-                    aria-label="Filter by angle"
-                    value={filters.angle}
-                    onChange={(e) => setFilters((p) => ({ ...p, angle: e.target.value }))}
-                    className="max-w-[150px] sm:max-w-[165px] rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs"
+              <div className="inline-flex rounded-md border border-zinc-200 dark:border-[#232632] bg-zinc-50 dark:bg-[#0b0c10] p-0.5 text-[11px]">
+                {(["7", "14", "30", "60", "90"] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => applyPreset(d)}
+                    className={`px-2 py-1 rounded font-medium tabular-nums transition ${
+                      datePreset === d
+                        ? "bg-[#3b82f6] text-white"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                    }`}
                   >
-                    <option value="all">All Angles</option>
-                    {(options?.angles || []).map((a) => (
-                      <option key={a} value={a}>
-                        {a}
-                      </option>
-                    ))}
-                  </select>
+                    {d}D
+                  </button>
+                ))}
+              </div>
 
-                  {/* Format Filter */}
-                  <select
-                    aria-label="Filter by format"
-                    value={filters.format}
-                    onChange={(e) => setFilters((p) => ({ ...p, format: e.target.value }))}
-                    className="max-w-[135px] sm:max-w-[150px] rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs"
-                  >
-                    <option value="all">All Formats</option>
-                    {(options?.formats || []).map((f) => (
-                      <option key={f} value={f}>
-                        {f}
-                      </option>
-                    ))}
-                  </select>
-                </>
+              <div className="hidden xl:flex items-center gap-1 text-xs">
+                <input
+                  type="date"
+                  aria-label="Start date"
+                  value={filters.start_date}
+                  onChange={(e) => {
+                    setDatePreset("custom");
+                    setFilters((p) => ({ ...p, start_date: e.target.value }));
+                  }}
+                  className="rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#0b0c10] px-2 py-1 text-[11px] font-mono"
+                />
+                <span className="text-zinc-500">→</span>
+                <input
+                  type="date"
+                  aria-label="End date"
+                  value={filters.end_date}
+                  onChange={(e) => {
+                    setDatePreset("custom");
+                    setFilters((p) => ({ ...p, end_date: e.target.value }));
+                  }}
+                  className="rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#0b0c10] px-2 py-1 text-[11px] font-mono"
+                />
+              </div>
+
+              {activeTab !== "platforms" && (
+                <select
+                  aria-label="Filter by platform"
+                  value={filters.platform}
+                  onChange={(e) =>
+                    setFilters((p) => ({ ...p, platform: e.target.value as PlatformFilter }))
+                  }
+                  className="rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#0b0c10] px-2.5 py-1.5 text-xs"
+                >
+                  <option value="all">All Platforms</option>
+                  <option value="meta">Meta</option>
+                  <option value="tiktok">TikTok</option>
+                </select>
               )}
 
-              {/* Dark / Light Mode Toggle */}
-              <button
-                onClick={() => setDarkMode((d) => !d)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-medium transition"
-                title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-                aria-label="Toggle color theme"
+              <select
+                aria-label="Filter by angle"
+                value={filters.angle}
+                onChange={(e) => setFilters((p) => ({ ...p, angle: e.target.value }))}
+                className="max-w-[150px] sm:max-w-[165px] rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#0b0c10] px-2.5 py-1.5 text-xs"
               >
-                {darkMode ? <IconSun className="w-3.5 h-3.5" /> : <IconMoon className="w-3.5 h-3.5" />}
-                <span className="hidden 2xl:inline">{darkMode ? "Light" : "Dark"}</span>
-              </button>
+                <option value="all">All Angles</option>
+                {(options?.angles || []).map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Filter by format"
+                value={filters.format}
+                onChange={(e) => setFilters((p) => ({ ...p, format: e.target.value }))}
+                className="max-w-[135px] sm:max-w-[150px] rounded-md border border-zinc-200 dark:border-[#232632] bg-white dark:bg-[#0b0c10] px-2.5 py-1.5 text-xs"
+              >
+                <option value="all">All Formats</option>
+                {(options?.formats || []).map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
-        </header>
+        </div>
+      )}
 
-        {metaError && (
-          <div className="mx-4 lg:mx-6 mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-400 flex items-center justify-between gap-3">
+      {metaError && (
+        <div className="max-w-[1680px] w-full mx-auto px-4 lg:px-6 mt-4">
+          <div className="rounded-lg border border-[#f43f5e]/40 bg-[#f43f5e]/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-300 flex items-center justify-between gap-3">
             <span>Unable to load workspace metadata: {metaError}</span>
             <button
+              type="button"
               onClick={loadMeta}
-              className="px-2.5 py-1 rounded-md border border-rose-500/40 hover:bg-rose-500/15 font-semibold shrink-0"
+              className="px-2.5 py-1 rounded-md border border-[#f43f5e]/40 hover:bg-[#f43f5e]/20 font-semibold shrink-0"
             >
               Retry
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Full-Width Studio Canvas */}
+      <main className="flex-1 p-4 lg:p-6 max-w-[1680px] w-full mx-auto">
+        {activeTab === "leaderboard" && (
+          <LeaderboardView
+            filters={filters}
+            refreshTick={refreshTick}
+            compareIds={compareIds}
+            onToggleCompare={toggleCompare}
+            onSelectCreative={(key) => setSelectedCreativeKey(key)}
+            onGoCompare={() => setActiveTab("compare")}
+          />
         )}
+        {activeTab === "reports" && (
+          <ReportsView
+            filters={filters}
+            refreshTick={refreshTick}
+            adNameRegex={options?.ad_name_regex || ""}
+            onTaxonomyChanged={triggerRefresh}
+          />
+        )}
+        {activeTab === "fatigue" && (
+          <FatigueView
+            filters={filters}
+            refreshTick={refreshTick}
+            onSelectCreative={(key) => setSelectedCreativeKey(key)}
+          />
+        )}
+        {activeTab === "platforms" && (
+          <PlatformsView filters={filters} refreshTick={refreshTick} />
+        )}
+        {activeTab === "compare" && (
+          <CompareView
+            filters={filters}
+            refreshTick={refreshTick}
+            compareIds={compareIds}
+            onSetCompareIds={setCompareIds}
+            onSelectCreative={(key) => setSelectedCreativeKey(key)}
+          />
+        )}
+        {activeTab === "settings" && <SettingsView onSettingsChanged={triggerRefresh} />}
+      </main>
 
-        {/* Active View */}
-        <main className="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">
-          {activeTab === "leaderboard" && (
-            <LeaderboardView
-              filters={filters}
-              refreshTick={refreshTick}
-              compareIds={compareIds}
-              onToggleCompare={toggleCompare}
-              onSelectCreative={(key) => setSelectedCreativeKey(key)}
-              onGoCompare={() => setActiveTab("compare")}
-            />
-          )}
-          {activeTab === "reports" && (
-            <ReportsView
-              filters={filters}
-              refreshTick={refreshTick}
-              adNameRegex={options?.ad_name_regex || ""}
-              onTaxonomyChanged={triggerRefresh}
-            />
-          )}
-          {activeTab === "fatigue" && (
-            <FatigueView
-              filters={filters}
-              refreshTick={refreshTick}
-              onSelectCreative={(key) => setSelectedCreativeKey(key)}
-            />
-          )}
-          {activeTab === "platforms" && (
-            <PlatformsView filters={filters} refreshTick={refreshTick} />
-          )}
-          {activeTab === "compare" && (
-            <CompareView
-              filters={filters}
-              refreshTick={refreshTick}
-              compareIds={compareIds}
-              onSetCompareIds={setCompareIds}
-              onSelectCreative={(key) => setSelectedCreativeKey(key)}
-            />
-          )}
-          {activeTab === "settings" && <SettingsView onSettingsChanged={triggerRefresh} />}
-        </main>
-
-        {/* Global Footer CTA */}
-        <footer className="border-t border-zinc-200 dark:border-zinc-800/80 px-4 lg:px-6 py-3 text-[11px] text-zinc-500 flex flex-wrap items-center justify-between gap-2">
+      {/* Studio Footer */}
+      <footer className="border-t border-zinc-200 dark:border-[#232632] px-4 lg:px-6 py-3 text-[11px] text-zinc-500">
+        <div className="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2">
           <span>
-            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Free Self-Hosted Creative Analytics
+            <strong className="text-zinc-700 dark:text-zinc-300">Open Creative Analytics</strong> · Studio Graphite · $0/mo Self-Hosted
           </span>
           <a
             href="https://ai-commerce-community.up.railway.app"
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="font-medium text-[#f43f5e] hover:text-[#3b82f6] transition-colors"
           >
             Built by AI Commerce Community →
           </a>
-        </footer>
-      </div>
+        </div>
+      </footer>
 
       {/* Creative Detail & Inline Taxonomy Editor Drawer */}
       <CreativeDetailDrawer

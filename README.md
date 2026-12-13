@@ -15,7 +15,7 @@ Stop paying **$250+/mo** just to track creative-level ROAS, hook/hold rates, vid
 - **Meta vs. TikTok Cross-Platform Split:** Compares blended efficiency, daily spend/ROAS/CPA/Hook/CTR curves, and a platform × format matrix side by side.
 - **4-Way Side-by-Side Creative Compare:** Pin up to 4 creatives to inspect KPIs, date/age trend overlays, and retention funnels in one view.
 - **One-Click CSV Exports Everywhere:** Export filtered tables from Leaderboard, Breakdowns, Fatigue Alerts, Platform Split, and Compare views.
-- **Instant Seeded Demo Mode:** Boots immediately with a deterministic 90-day DTC demo dataset (**Aurelia Studio**, 28 creatives across Meta & TikTok) clearly badged **DEMO DATA** until you connect read-only live tokens.
+- **Instant Seeded Demo Mode:** Boots immediately with a deterministic 90-day DTC demo dataset (**Aurelle Jewelry**, 28 creatives across Meta & TikTok) clearly badged **DEMO DATA** until you connect read-only live tokens.
 
 ---
 

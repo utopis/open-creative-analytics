@@ -6,16 +6,23 @@ export default {
     extend: {
       colors: {
         obsidian: {
-          bg: "#0b0b0f",
-          surface: "#12121a",
-          elevated: "#171722",
-          border: "#1f1f2e",
+          bg: "#0b0c10",
+          surface: "#13151c",
+          elevated: "#181b24",
+          border: "#232632",
+        },
+        studio: {
+          bg: "#0b0c10",
+          card: "#13151c",
+          border: "#232632",
+          rose: "#f43f5e",
+          cobalt: "#3b82f6",
         },
         zinc: {
-          700: "#272736",
-          800: "#1c1c28",
-          900: "#12121a",
-          950: "#0b0b0f",
+          700: "#2a2e3d",
+          800: "#232632",
+          900: "#13151c",
+          950: "#0b0c10",
         },
       },
       fontFamily: {
